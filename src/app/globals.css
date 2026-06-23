@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Nate Smith Auto Detailing — design tokens (Tailwind v4 @theme)
+ * Mirrors the tailwind.config.ts spec from DESIGN.md, expressed in v4.
+ * Signature combo: black + orange-red (#ff4500) + white, gray secondary.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Ink / dark surfaces */
+  --color-ink-900: #000000; /* primary dark — dark sections, headlines */
+  --color-ink-850: #0b0b0b; /* near-black — deepest fields / body text */
+  --color-ink-700: #353535; /* charcoal — cards on black, secondary dark */
+
+  /* Brand accent */
+  --color-brand-orange: #ff4500; /* PRIMARY accent */
+  --color-brand-orange2: #cc3700; /* hover / pressed */
+
+  /* Neutrals */
+  --color-mist: #f1f1f1; /* light alternating-section background */
+  --color-line: #cccccc; /* borders / muted captions */
+
+  /* Type */
+  --font-display: var(--font-bebas), "Arial Narrow", sans-serif; /* Bebas Neue */
+  --font-body: var(--font-poppins), system-ui, sans-serif; /* Poppins */
+
+  /* Radius */
+  --radius-pill: 100px;
+  --radius-card: 16px;
+
+  /* Container width (drives max-w-site / w-site) */
+  --container-site: 1200px;
+
+  /* Marquee */
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+/* Keyframes (kept here because v4 strips unreferenced @keyframes blocks) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* CSS-only hero crossfade: 3 slides share an 18s cycle, staggered by delay */
+@keyframes heroFade {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  29% {
+    opacity: 1;
+  }
+  33%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-slide {
+  opacity: 0;
+  animation: heroFade 18s infinite;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-body text-ink-850 antialiased;
+  }
+
+  /* Headings default to the condensed display face */
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  /* Consistent, on-brand focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-orange ring-offset-2 ring-offset-white;
+  }
+
+  ::selection {
+    background: var(--color-brand-orange);
+    color: #fff;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Small reusable utilities
+ * ------------------------------------------------------------------ */
+@layer components {
+  /* Section eyebrow / kicker */
+  .eyebrow {
+    @apply font-body text-[14px] font-semibold uppercase tracking-[0.18em] text-brand-orange;
+  }
+
+  /* Inner container used by every section */
+  .container-site {
+    @apply mx-auto w-full max-w-site px-6;
+  }
+}
+
+/* Reduced-motion: kill the marquee + smooth scroll for sensitive users */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+  .hero-slide {
+    animation: none !important;
+    opacity: 0;
+  }
+  .hero-slide:first-of-type {
+    opacity: 1;
+  }
+}
